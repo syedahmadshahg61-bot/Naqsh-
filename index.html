@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Naqsh - modern clothing and accessories store. Shop tees, kurtas, bags, sets and more with fast shipping.">
+<title>Naqsh | Modern Clothing & Accessories</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { brand: { DEFAULT: "#0d9488", dark: "#0f766e", soft: "#ccfbf1" }, sand: "#fbf8f3", ink: "#0f172a", gold: "#f59e0b" },
+  fontFamily: { display: ["Playfair Display", "serif"], sans: ["Inter", "system-ui", "sans-serif"] }
+} } };
+</script>
+<style>
+body{background:#fbf8f3;color:#0f172a;font-family:Inter,system-ui,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0d9488;color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;transition:.25s;border:0;cursor:pointer}
+.btn:hover{background:#0f766e;transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,148,136,.3)}
+.btn-dark{background:#0f172a}.btn-dark:hover{background:#000;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.btn-line{background:transparent;color:#0f172a;box-shadow:inset 0 0 0 1.5px #0f172a}.btn-line:hover{background:#0f172a;color:#fff}
+.btn-sm{padding:9px 16px;font-size:.88rem}
+.card{background:#fff;border:1px solid #ece7dd;border-radius:22px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(15,23,42,.08)}
+.tile{display:grid;place-items:center;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.35),transparent 50%)}
+.tile span.e{font-size:4.2rem;position:relative;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2));transition:transform .5s}
+.card:hover .tile span.e{transform:scale(1.12) rotate(-4deg)}
+.tag{font-size:.66rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;color:#0f172a}
+.t-new{background:#ccfbf1;color:#0f766e}.t-sale{background:#fee2e2;color:#b91c1c}.t-best{background:#fef3c7;color:#92400e}.t-type{background:#0f172a;color:#fff}
+.opt{border:1.5px solid #e2dccf;border-radius:12px;padding:10px 16px;background:#fff;font-weight:600;cursor:pointer;transition:.2s}
+.opt:hover{border-color:#0d9488}
+.opt.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #e2dccf;cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px #0d9488}
+input,textarea,select{border:1px solid #e2dccf;border-radius:12px;padding:12px 14px;background:#fff;width:100%;font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #0d9488;border-color:transparent}
+label.f{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+.step{position:relative;padding-left:34px;padding-bottom:24px}
+.step::before{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:#e2dccf}
+.step:last-child::before{display:none}
+.step i{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:#e2dccf}
+.step.done i{background:#0d9488;box-shadow:0 0 0 4px #ccfbf1}
+.step.done b{color:#0f766e}
+details{background:#fff;border:1px solid #ece7dd;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+details p{color:#6b7280;margin-top:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:#0f172a;color:#fff;padding:14px 22px;border-radius:999px;transition:.4s;z-index:99;font-weight:600}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hero-bg{background:linear-gradient(120deg,#042f2e 0%,#0f766e 55%,#14b8a6 100%)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.navlink{position:relative;transition:color .2s}
+.navlink::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#0d9488;transition:width .3s}
+.navlink:hover,.navlink.on{color:#0f172a}
+.navlink:hover::after,.navlink.on::after{width:100%}
+#drawer{visibility:hidden}
+#drawer.open{visibility:visible}
+#dim{opacity:0;transition:opacity .4s}
+#drawer.open #dim{opacity:1}
+#panel{transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#drawer.open #panel{transform:translateX(0)}
+#panel a.dl{display:flex;justify-content:space-between;align-items:center;font-family:"Playfair Display",serif;font-size:1.9rem;font-weight:800;padding:14px 0;border-bottom:1px solid #ece7dd;transform:translateX(20px);opacity:0;transition:.4s}
+#drawer.open #panel a.dl{transform:none;opacity:1}
+#drawer.open #panel a.dl:nth-child(2){transition-delay:.05s}#drawer.open #panel a.dl:nth-child(3){transition-delay:.1s}#drawer.open #panel a.dl:nth-child(4){transition-delay:.15s}#drawer.open #panel a.dl:nth-child(5){transition-delay:.2s}#drawer.open #panel a.dl:nth-child(6){transition-delay:.25s}#drawer.open #panel a.dl:nth-child(7){transition-delay:.3s}#drawer.open #panel a.dl:nth-child(8){transition-delay:.35s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.anim-up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.anim-float{animation:float 4s ease-in-out infinite}
+.anim-float2{animation:float 5s ease-in-out -2s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-slow{animation:spin 40s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.mq{animation:scroll 26s linear infinite}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.cta-move{background-color:#0f766e;background-image:linear-gradient(120deg,#042f2e,#0f766e,#f59e0b,#0d9488);background-size:300% 300%;animation:grad 9s ease infinite}
+.tile::after{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);filter:blur(4px);top:12%;right:-8%;z-index:0}
+.tile span.e{z-index:1}
+.cd{visibility:hidden}.cd.open{visibility:visible}
+.cd-dim{opacity:0;transition:opacity .4s}.cd.open .cd-dim{opacity:1}
+.cd-panel{transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cd.open .cd-panel{transform:none}
+#app>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #0d9488;outline-offset:3px;border-radius:10px}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-50 bg-sand/90 backdrop-blur border-b border-[#ece7dd]">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 h-[68px] md:h-[76px] flex items-center justify-between gap-4">
+    <a href="#/home" class="font-display text-2xl font-extrabold">Naqsh<span class="text-brand">.</span></a>
+    <nav class="hidden md:flex items-center gap-8 text-[.95rem] text-slate-500 font-semibold">
+      <a class="navlink" data-r="shop" href="#/shop">Shop</a>
+      <a class="navlink" data-r="cat" href="#/cat/men">Men</a>
+      <a class="navlink" data-r="cat" href="#/cat/women">Women</a>
+      <a class="navlink" data-r="cat" href="#/cat/accessories">Accessories</a>
+      <a class="navlink" data-r="services" href="#/services">Services</a>
+      <a class="navlink" data-r="about" href="#/about">About</a>
+    </nav>
+    <form onsubmit="doSearch(event)" class="hidden md:flex items-center bg-white border border-[#ece7dd] rounded-full px-4 py-2 w-52 lg:w-72 focus-within:ring-2 ring-brand/30">
+      <span class="text-slate-400 mr-2">⌕</span><input name="q" placeholder="Search products" autocomplete="off" class="!border-0 !p-0 !bg-transparent text-sm focus:!outline-none" value="${query}">
+    </form>
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href="#/orders" class="hidden lg:inline text-sm font-semibold text-slate-500 hover:text-ink">My Orders</a>
+      <a href="#/cart" class="btn btn-dark btn-sm">🛒 <span class="hidden sm:inline">Cart</span> <span id="count" class="bg-gold text-ink rounded-full px-2 text-xs">0</span></a>
+      <button class="md:hidden w-11 h-11 rounded-full bg-white border border-[#ece7dd] text-xl" aria-label="Menu" onclick="openMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile / slide-in menu -->
+<div id="drawer" class="fixed inset-0 z-[60] md:hidden">
+  <div id="dim" class="absolute inset-0 bg-ink/60" onclick="closeMenu()"></div>
+  <aside id="panel" class="absolute right-0 top-0 h-full w-[88%] max-w-sm bg-sand shadow-2xl p-7 flex flex-col">
+    <div class="flex justify-between items-center mb-6">
+      <span class="font-display text-2xl font-extrabold">Naqsh<span class="text-brand">.</span></span>
+      <button class="w-11 h-11 rounded-full bg-white border border-[#ece7dd] text-xl" onclick="closeMenu()" aria-label="Close">✕</button>
+    </div>
+    <a class="dl" href="#/shop" onclick="closeMenu()">Shop All <span class="text-brand text-xl">→</span></a>
+    <a class="dl" href="#/cat/men" onclick="closeMenu()">Men <span class="text-brand text-xl">→</span></a>
+    <a class="dl" href="#/cat/women" onclick="closeMenu()">Women <span class="text-brand text-xl">→</span></a>
+    <a class="dl" href="#/cat/accessories" onclick="closeMenu()">Accessories <span class="text-brand text-xl">→</span></a>
+    <a class="dl" href="#/services" onclick="closeMenu()">Services <span class="text-brand text-xl">→</span></a>
+    <a class="dl" href="#/about" onclick="closeMenu()">About <span class="text-brand text-xl">→</span></a>
+    <a class="dl" href="#/orders" onclick="closeMenu()">My Orders <span class="text-brand text-xl">→</span></a>
+    <div class="mt-auto grid gap-3 pt-6">
+      <a class="btn" href="https://wa.me/923205660509" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn btn-line" href="tel:+923205660509">Call 03205660509</a>
+    </div>
+  </aside>
+</div>
+
+<main class="flex-1 py-8 md:py-12 pb-20"><div class="max-w-7xl mx-auto px-4 md:px-6" id="app"></div></main>
+
+<footer class="bg-ink text-slate-300 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="grid gap-10 grid-cols-2 md:grid-cols-4">
+      <div class="col-span-2">
+        <div class="font-display text-2xl font-extrabold text-white">Naqsh<span class="text-brand">.</span></div>
+        <p class="mt-3 max-w-sm text-slate-400">Modern clothing and accessories, designed in Lahore. Free standard shipping on orders over Rs 5,000.</p>
+      </div>
+      <div class="grid gap-2 text-sm"><h4 class="text-white font-bold mb-2">Shop</h4><a href="#/shop">All Products</a><a href="#/cat/men">Men</a><a href="#/cat/women">Women</a><a href="#/cat/accessories">Accessories</a><a href="#/services">Services</a></div>
+      <div class="grid gap-2 text-sm"><h4 class="text-white font-bold mb-2">Help</h4><a href="#/faq">FAQ</a><a href="#/shipping">Shipping</a><a href="#/returns">Returns</a><a href="#/track">Track Order</a><a href="#/privacy">Privacy</a></div>
+    </div>
+    <div class="mt-10 grid gap-3 md:grid-cols-3 text-sm">
+      <a class="bg-white/5 rounded-2xl p-4 hover:bg-white/10" href="tel:+923205660509"><span class="text-slate-500">Mobile</span><b class="block text-white text-base">03205660509</b></a>
+      <a class="bg-white/5 rounded-2xl p-4 hover:bg-white/10" href="https://wa.me/923205660509" target="_blank" rel="noopener"><span class="text-slate-500">WhatsApp / Contact</span><b class="block text-white text-base">03205660509</b></a>
+      <a class="bg-white/5 rounded-2xl p-4 hover:bg-white/10 break-all" href="mailto:ahmaddeveloper506@gmail.com"><span class="text-slate-500">Email</span><b class="block text-white text-base">ahmaddeveloper506@gmail.com</b></a>
+    </div>
+    <div class="border-t border-slate-700 mt-10 pt-6 flex flex-wrap justify-between gap-3 text-sm text-slate-500">
+      <span>© <span id="yr"></span> Naqsh · Lahore, Pakistan · Built by Ahmad Mahmood Kazmi</span>
+      <span>Practice store. Orders are simulated.</span>
+    </div>
+  </div>
+</footer>
+<div id="cdrawer" class="cd fixed inset-0 z-[70]">
+  <div class="cd-dim absolute inset-0 bg-ink/60" onclick="closeCart()"></div>
+  <aside class="cd-panel absolute right-0 top-0 h-full w-full max-w-md bg-sand p-6 md:p-8 overflow-y-auto shadow-2xl">
+    <div class="flex justify-between items-center mb-4"><span class="font-display text-2xl font-extrabold">Your cart</span><button class="w-11 h-11 rounded-full bg-white border border-[#ece7dd] text-xl" onclick="closeCart()" aria-label="Close cart">✕</button></div>
+    <div id="mini"></div>
+  </aside>
+</div>
+<nav class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-[#ece7dd] grid grid-cols-4 text-[.7rem] font-semibold text-slate-500">
+  <a class="py-3 text-center" href="#/home"><div class="text-lg">🏠</div>Home</a>
+  <a class="py-3 text-center" href="#/shop"><div class="text-lg">🛍️</div>Shop</a>
+  <a class="py-3 text-center" href="#/wishlist"><div class="text-lg">♥</div>Wishlist</a>
+  <button class="py-3 text-center" onclick="openCart()"><div class="text-lg">🛒</div>Cart</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CATALOG (20 products) =====
+// type: "simple" (no options) | "variable" (size/color) | "grouped" (set of simple items, children = product ids)
+const PRODUCTS = [
+  { id: 1, name: "Classic White Tee", cat: "men", type: "variable", price: 1490, old: 1890, emoji: "👕", tags: ["best","sale"], sizes: ["S","M","L","XL"], colors: [["White","#ffffff"],["Black","#111827"],["Sand","#d6c7a1"]], desc: "Soft 100% cotton tee with a relaxed fit. A wardrobe essential." },
+  { id: 2, name: "Linen Summer Shirt", cat: "men", type: "variable", price: 2890, emoji: "👔", tags: ["new"], sizes: ["S","M","L"], colors: [["Sky","#7dd3fc"],["Sand","#d6c7a1"]], desc: "Breathable linen for warm days. Light, airy and easy to style." },
+  { id: 3, name: "Denim Jacket", cat: "men", type: "variable", price: 5990, old: 6990, emoji: "🧥", tags: ["sale"], sizes: ["M","L","XL"], colors: [["Blue","#1e40af"],["Black","#111827"]], desc: "Structured denim jacket with durable stitching and a timeless look." },
+  { id: 4, name: "Urban Sneakers", cat: "men", type: "variable", price: 6490, emoji: "👟", tags: ["new"], sizes: ["40","41","42","43"], colors: [["White","#ffffff"],["Black","#111827"]], desc: "Lightweight sneakers with cushioned soles for all-day comfort." },
+  { id: 5, name: "Floral Midi Dress", cat: "women", type: "variable", price: 4490, emoji: "👗", tags: ["new"], sizes: ["S","M","L"], colors: [["Rose","#f9a8d4"],["Olive","#65704f"]], desc: "Flowing midi dress with a floral print and a comfortable waist." },
+  { id: 6, name: "Embroidered Kurta", cat: "women", type: "variable", price: 3690, old: 4290, emoji: "👘", tags: ["sale","best"], sizes: ["S","M","L","XL"], colors: [["Ivory","#fffbeb"],["Teal","#0f766e"]], desc: "Hand-finished embroidery on a breathable cotton kurta." },
+  { id: 7, name: "Canvas Tote Bag", cat: "accessories", type: "simple", price: 1290, emoji: "👜", tags: ["best"], desc: "Spacious canvas tote with reinforced handles. Daily essential." },
+  { id: 8, name: "Leather Wallet", cat: "accessories", type: "simple", price: 2490, old: 2990, emoji: "👛", tags: ["sale"], desc: "Slim genuine-leather wallet with card slots and a coin pocket." },
+  { id: 9, name: "Silk Scarf", cat: "accessories", type: "simple", price: 1890, emoji: "🧣", tags: ["new"], desc: "Smooth printed scarf that adds color to any outfit." },
+  { id: 10, name: "Ceramic Mug", cat: "accessories", type: "simple", price: 990, emoji: "☕", tags: [], desc: "Matte ceramic mug, microwave and dishwasher safe." },
+  { id: 11, name: "Steel Water Bottle", cat: "accessories", type: "simple", price: 1190, emoji: "🧴", tags: ["new"], desc: "Double-wall steel bottle that keeps drinks cold for 12 hours." },
+  { id: 12, name: "Cotton Socks (3 Pairs)", cat: "men", type: "simple", price: 790, emoji: "🧦", tags: [], desc: "Soft cotton socks with a comfortable cuff. Pack of three." },
+  { id: 13, name: "Polo Shirt", cat: "men", type: "variable", price: 2290, emoji: "👕", tags: ["best"], sizes: ["S","M","L","XL","XXL"], colors: [["Navy","#1e3a8a"],["White","#ffffff"],["Maroon","#7f1d1d"]], desc: "Pique polo with a classic collar and a smart, relaxed fit." },
+  { id: 14, name: "Cargo Pants", cat: "men", type: "variable", price: 3990, old: 4590, emoji: "👖", tags: ["sale"], sizes: ["30","32","34","36"], colors: [["Olive","#4d7c0f"],["Khaki","#c2a878"]], desc: "Durable cargo pants with deep pockets and a tapered leg." },
+  { id: 15, name: "Maxi Lawn Dress", cat: "women", type: "variable", price: 3290, emoji: "👗", tags: ["new","best"], sizes: ["S","M","L"], colors: [["Mint","#a7f3d0"],["Lilac","#c4b5fd"]], desc: "Lightweight lawn maxi for everyday comfort and easy summer style." },
+  { id: 16, name: "Pearl Earring Set", cat: "accessories", type: "simple", price: 990, emoji: "💎", tags: [], desc: "Elegant pearl-style earrings, nickel free, with a gift pouch." },
+  { id: 17, name: "Aviator Sunglasses", cat: "accessories", type: "variable", price: 1890, emoji: "🕶️", tags: ["sale"], old: 2290, sizes: ["One Size"], colors: [["Gold","#d97706"],["Silver","#94a3b8"]], desc: "Classic aviator frames with UV400 lenses." },
+  { id: 18, name: "Essential Hoodie", cat: "men", type: "variable", price: 3490, emoji: "🧥", tags: ["new"], sizes: ["S","M","L","XL"], colors: [["Charcoal","#374151"],["Cream","#f5f0e1"]], desc: "Brushed fleece hoodie with a kangaroo pocket and soft hood." },
+  { id: 19, name: "Summer Essentials Set", cat: "men", type: "grouped", price: 3890, old: 4150, emoji: "🎁", tags: ["best","sale"], children: [7, 12, 11], desc: "Bundle of three everyday essentials at a special price." },
+  { id: 20, name: "Gift Accessories Set", cat: "accessories", type: "grouped", price: 4190, old: 4650, emoji: "🎀", tags: ["new"], children: [8, 9, 16], desc: "Wallet, scarf and earrings packed together. Ideal as a gift." }
+];
+const PAL = ["linear-gradient(135deg,#fde68a,#f59e0b)","linear-gradient(135deg,#bae6fd,#0284c7)","linear-gradient(135deg,#c7d2fe,#4338ca)","linear-gradient(135deg,#fecaca,#dc2626)","linear-gradient(135deg,#fbcfe8,#db2777)","linear-gradient(135deg,#ccfbf1,#0f766e)","linear-gradient(135deg,#d9f99d,#4d7c0f)","linear-gradient(135deg,#fed7aa,#9a3412)","linear-gradient(135deg,#f5d0fe,#9333ea)","linear-gradient(135deg,#e7e5e4,#57534e)"];
+const TAGS = { new: ["New","t-new"], sale: ["Sale","t-sale"], best: ["Best Seller","t-best"] };
+const TYPE_LABEL = { simple: "Simple", variable: "Variable", grouped: "Set" };
+const COUPONS = { WELCOME10: { pct: 10, min: 0, label: "10% off your order" }, FLAT500: { flat: 500, min: 3000, label: "Rs 500 off orders over Rs 3,000" } };
+const SHIPPING = { standard: { label: "Standard (3–5 days)", fee: 250, freeOver: 5000 }, express: { label: "Express (1–2 days)", fee: 600, freeOver: 0 } };
+
+// ===== STATE =====
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let cart = load("naqsh-cart", []), coupon = load("naqsh-coupon", null), orders = load("naqsh-orders", []), shipMethod = load("naqsh-ship", "standard");
+let sel = { size: "", color: "", qty: 1 }, gq = {}, filter = "all", sort = "default";
+let wish = load("naqsh-wish", []), query = "";
+function toggleWish(id) {
+  wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+  store("naqsh-wish", wish); toast(wish.includes(id) ? "Saved to wishlist ♥" : "Removed from wishlist"); render();
+}
+function doSearch(e) { e.preventDefault(); query = e.target.q.value.trim(); filter = "all"; location.hash = "#/shop"; render(); }
+function renderMiniCart() {
+  const el = document.getElementById("mini");
+  if (!cart.length) { el.innerHTML = '<div class="text-center py-16 text-slate-500">Your cart is empty.</div>'; return; }
+  el.innerHTML = cart.map((i, idx) => { const p = P(i.id); return `
+    <div class="flex gap-3 items-center py-3 border-b border-[#ece7dd]">
+      <div class="tile w-14 h-14 rounded-xl text-2xl shrink-0" style="background:${bg(p)}">${p.emoji}</div>
+      <div class="flex-1 min-w-0"><b class="block truncate text-sm">${p.name}</b><div class="text-xs text-slate-500">${[i.color, i.size].filter(Boolean).join(" · ")} × ${i.qty}</div></div>
+      <b class="text-sm">${money(p.price * i.qty)}</b>
+      <button class="text-red-600 text-lg ml-1" onclick="setQty(${idx},0);renderMiniCart()" aria-label="Remove">×</button>
+    </div>`; }).join("") + `
+    <div class="flex justify-between font-extrabold text-lg mt-5 mb-4"><span>Subtotal</span><span>${money(sub())}</span></div>
+    <a class="btn w-full" href="#/checkout" onclick="closeCart()">Checkout →</a>
+    <a class="block text-center mt-3 text-sm text-slate-500" href="#/cart" onclick="closeCart()">View full cart</a>`;
+}
+function openCart() { renderMiniCart(); document.getElementById("cdrawer").classList.add("open"); }
+function closeCart() { document.getElementById("cdrawer").classList.remove("open"); }
+
+const money = n => "Rs " + Math.round(n).toLocaleString("en-PK");
+const P = id => PRODUCTS.find(p => p.id == id);
+const bg = p => PAL[p.id % PAL.length];
+const minPrice = p => p.type === "grouped" ? p.price : p.price;
+const count = () => cart.reduce((a, i) => a + i.qty, 0);
+const updateCount = () => document.getElementById("count").textContent = count();
+const saveCart = () => { store("naqsh-cart", cart); updateCount(); };
+const sub = () => cart.reduce((a, i) => a + P(i.id).price * i.qty, 0);
+function discount() {
+  if (!coupon) return 0;
+  const c = COUPONS[coupon], s = sub();
+  if (s < c.min) return 0;
+  return c.pct ? s * c.pct / 100 : Math.min(c.flat, s);
+}
+function shipping() {
+  if (!cart.length) return 0;
+  const m = SHIPPING[shipMethod], s = sub() - discount();
+  return m.freeOver && s >= m.freeOver ? 0 : m.fee;
+}
+const total = () => sub() - discount() + shipping();
+
+function addItem(id, size, color, qty) {
+  const i = cart.find(x => x.id == id && x.size === size && x.color === color);
+  if (i) i.qty += qty; else cart.push({ id, size, color, qty });
+  saveCart(); renderMiniCart(); openCart();
+}
+function addGrouped(id) {
+  const p = P(id);
+  p.children.forEach(cid => { const q = gq[cid] || 0; if (q > 0) addItem(cid, "", "", q); });
+  if (!Object.values(gq).some(q => q > 0)) return toast("Choose at least one item");
+  gq = {};
+}
+function setQty(idx, q) { if (q <= 0) cart.splice(idx, 1); else cart[idx].qty = q; saveCart(); render(); }
+function toast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1900);
+}
+function openMenu() { document.getElementById("drawer").classList.add("open"); }
+function closeMenu() { document.getElementById("drawer").classList.remove("open"); }
+
+// ===== COMPONENTS =====
+const tagChips = p => [`<span class="tag t-type">${TYPE_LABEL[p.type]}</span>`, ...(p.tags || []).map(t => `<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`)].join(" ");
+const card = p => `
+  <a href="#/product/${p.id}" class="card">
+    <div class="tile h-40 md:h-60" style="background:${bg(p)}">
+      <span class="e">${p.emoji}</span>
+      <button class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 shadow grid place-items-center text-lg ${wish.includes(p.id) ? "text-red-500" : "text-slate-400"} hover:scale-110 transition" onclick="event.preventDefault();event.stopPropagation();toggleWish(${p.id})" aria-label="Save to wishlist">${wish.includes(p.id) ? "♥" : "♡"}</button>
+      <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[90%]">${tagChips(p)}</div>
+    </div>
+    <div class="p-3 md:p-5 flex flex-col flex-1">
+      <div class="text-[.65rem] md:text-xs uppercase tracking-widest text-slate-400">${p.cat}</div>
+      <h3 class="font-bold text-sm md:text-lg mt-1 leading-snug">${p.name}</h3>
+      <div class="mt-auto pt-2 flex flex-wrap items-baseline gap-x-2"><b class="text-brand text-base md:text-lg">${p.type === "grouped" ? "Set " : ""}${money(minPrice(p))}</b>${p.old ? `<s class="text-slate-400 text-xs md:text-sm">${money(p.old)}</s>` : ""}</div>
+    </div>
+  </a>`;
+const grid = list => list.length
+  ? `<div class="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">${list.map(card).join("")}</div>`
+  : `<div class="text-center py-20 text-slate-500">No products here yet.<br><a class="btn mt-6" href="#/shop">Browse all</a></div>`;
+const head = (title, lead) => `<div class="mb-8 md:mb-10"><h1 class="font-display text-3xl md:text-5xl font-extrabold">${title}</h1>${lead ? `<p class="text-slate-500 mt-3 max-w-2xl">${lead}</p>` : ""}</div>`;
+const prose = (title, body) => head(title) + `<div class="bg-white border border-[#ece7dd] rounded-3xl p-6 md:p-8 max-w-3xl text-slate-600 leading-relaxed space-y-4">${body}</div>`;
+const contactCard = (href, label, value, ext) => `<a class="bg-white rounded-3xl p-6 border border-[#ece7dd] hover:-translate-y-1 transition" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ""}><span class="text-sm text-slate-500">${label}</span><b class="block text-lg break-all">${value}</b></a>`;
+
+// ===== PAGES =====
+const PAGES = {
+  home: () => `
+    <section class="relative isolate overflow-hidden rounded-[32px] md:rounded-[44px] bg-gradient-to-br from-[#042f2e] via-[#0f766e] to-[#14b8a6] text-white">
+      <div class="absolute -z-10 -top-32 -right-24 w-[420px] h-[420px] rounded-full bg-gold/25 blur-3xl"></div>
+      <div class="absolute -z-10 -bottom-40 -left-20 w-[380px] h-[380px] rounded-full bg-teal-300/20 blur-3xl"></div>
+      <div class="grid lg:grid-cols-2 items-center gap-10 p-7 md:p-14 lg:p-20">
+        <div class="relative z-10 anim-up">
+          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase"><span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span> New Season 2026</span>
+          <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-[1.02] mt-6">Style with a <span class="text-gold italic">pattern</span> of its own.</h1>
+          <p class="mt-6 text-teal-50 text-lg max-w-lg">Naqsh brings clean cuts, thoughtful fabrics and honest prices for men, women and everyday accessories.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a class="btn !bg-white !text-ink hover:!bg-gold" href="#/shop">Shop the collection →</a>
+            <a class="btn btn-line !text-white !shadow-[inset_0_0_0_1.5px_#fff] hover:!bg-white hover:!text-ink" href="#/about">Our story</a>
+          </div>
+          <div class="mt-10 flex gap-8 text-sm text-teal-100">
+            <div><b class="block text-2xl font-display text-white">20+</b>Products</div>
+            <div><b class="block text-2xl font-display text-white">3</b>Categories</div>
+            <div><b class="block text-2xl font-display text-white">Rs 5k</b>Free shipping</div>
+          </div>
+        </div>
+        <div class="relative z-10 flex justify-center">
+          <div class="relative w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] md:w-[460px] md:h-[460px]">
+            <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full spin-slow" aria-hidden="true">
+              <defs><linearGradient id="gd" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+              <circle cx="200" cy="200" r="192" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 9"/>
+              <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.35)"/>
+              <circle cx="200" cy="200" r="108" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.5)"/>
+              <circle cx="200" cy="48" r="7" fill="#fde68a"/><circle cx="352" cy="200" r="5" fill="#fff"/><circle cx="200" cy="352" r="7" fill="#fde68a"/><circle cx="48" cy="200" r="5" fill="#fff"/>
+            </svg>
+            <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full" aria-hidden="true">
+              <path d="M200 92 L262 200 L200 308 L138 200 Z" fill="url(#gd)" opacity=".95"/>
+              <path d="M200 140 L230 200 L200 260 L170 200 Z" fill="#042f2e" opacity=".35"/>
+              <circle cx="200" cy="200" r="16" fill="#fff"/>
+            </svg>
+            <div class="absolute -top-2 -left-2 md:-left-8 z-20 bg-white text-ink rounded-2xl px-4 py-3 shadow-2xl anim-float"><div class="text-xs text-slate-500">Best Seller</div><b>Classic White Tee</b></div>
+            <div class="absolute bottom-4 -right-2 md:-right-6 z-20 bg-gold text-ink rounded-2xl px-4 py-3 shadow-2xl anim-float2"><div class="text-xs">Free shipping</div><b>Over Rs 5,000</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="overflow-hidden border-y border-[#ece7dd] bg-white py-5 my-14 -mx-4 md:-mx-6">
+      <div class="mq flex gap-14 w-max font-display text-2xl md:text-3xl font-extrabold text-slate-300">
+        ${Array(2).fill(["Men","Women","Accessories","Sets","New Arrivals","Free Shipping"].map(t => `<span class="whitespace-nowrap">${t} <span class="text-brand">✦</span></span>`).join("")).join("")}
+      </div>
+    </div>
+    <div class="flex justify-between items-end mb-6"><h2 class="font-display text-3xl md:text-4xl font-extrabold">Featured Picks</h2><a class="text-brand font-semibold" href="#/shop">View all →</a></div>
+    ${grid(PRODUCTS.slice(0, 5))}
+    <div class="grid md:grid-cols-3 gap-5 mt-20">
+      ${[["men","bg-slate-900","👕 👟 🧥"],["women","bg-teal-700","👗 👘"],["accessories","bg-amber-500","👜 👛 🧣"]].map(([c,cls,em]) => `
+        <a href="#/cat/${c}" class="group relative overflow-hidden rounded-[28px] ${cls} text-white p-8 md:p-10 min-h-[260px] flex flex-col justify-end hover:-translate-y-2 transition duration-500">
+          <div class="absolute -z-0 top-6 right-6 text-5xl opacity-90 group-hover:scale-110 transition duration-500">${em.split(" ")[0]}</div>
+          <div class="absolute -z-0 -top-10 -left-10 w-40 h-40 rounded-full bg-white/10"></div>
+          <span class="relative text-xs font-bold tracking-widest uppercase opacity-80">${PRODUCTS.filter(p => p.cat === c).length} products</span>
+          <b class="relative font-display text-3xl md:text-4xl font-extrabold capitalize mt-2">${c}</b>
+          <span class="relative mt-3 font-semibold group-hover:translate-x-2 transition">Shop now →</span>
+        </a>`).join("")}
+    </div>
+    <div class="grid lg:grid-cols-2 gap-10 items-center mt-24">
+      <div>
+        <span class="text-brand font-bold tracking-widest text-xs uppercase">About Naqsh</span>
+        <h2 class="font-display text-4xl md:text-5xl font-extrabold mt-3 leading-tight">Designed in Lahore. Made for everyday.</h2>
+        <p class="text-slate-500 mt-5 leading-relaxed">Naqsh means design and pattern. Every piece is picked for clean cuts, comfortable fabrics and details that last. We keep prices honest and shipping simple.</p>
+        <a class="btn mt-7" href="#/about">Read our story →</a>
+      </div>
+      <div class="relative h-[340px] md:h-[400px]">
+        <div class="tile absolute left-0 top-6 w-[55%] h-[70%] rounded-3xl rotate-[-6deg] shadow-2xl z-10 text-7xl" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">👗</div>
+        <div class="tile absolute right-0 top-0 w-[50%] h-[55%] rounded-3xl rotate-[5deg] shadow-2xl z-20 text-6xl" style="background:linear-gradient(135deg,#bae6fd,#0284c7)">👔</div>
+        <div class="tile absolute right-6 bottom-0 w-[45%] h-[45%] rounded-3xl rotate-[-3deg] shadow-2xl z-30 text-5xl" style="background:linear-gradient(135deg,#d9f99d,#4d7c0f)">👜</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 mt-24">
+      ${[["1","Choose","Pick a size, color or set that fits you."],["2","Checkout","Add a coupon and choose your shipping."],["3","Track","Follow your order from placed to delivered."]].map(([n,t,d]) => `
+        <div class="bg-white rounded-3xl p-7 border border-[#ece7dd] hover:-translate-y-1 transition"><div class="font-display text-5xl font-extrabold text-brand/30">${n}</div><b class="text-xl block mt-3">${t}</b><p class="text-slate-500 mt-2 text-sm">${d}</p></div>`).join("")}
+    </div>
+    <div class="cta-move relative overflow-hidden rounded-[32px] md:rounded-[40px] text-white p-9 md:p-16 mt-24 text-center">
+      <div class="absolute -z-0 top-6 left-8 w-16 h-16 rounded-2xl bg-white/15 anim-float"></div>
+      <div class="absolute -z-0 bottom-8 right-10 w-24 h-24 rounded-full bg-white/10 anim-float2"></div>
+      <div class="absolute -z-0 top-1/2 left-1/3 w-10 h-10 rotate-45 bg-gold/40 anim-float"></div>
+      <div class="relative z-10">
+        <h2 class="font-display text-3xl md:text-5xl font-extrabold">Ready to find your pattern?</h2>
+        <p class="mt-4 text-teal-50 max-w-xl mx-auto">New arrivals every week. Free standard shipping over Rs 5,000.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a class="btn !bg-ink hover:!bg-black" href="#/shop">Shop now →</a>
+          <a class="btn btn-line !text-white !shadow-[inset_0_0_0_1.5px_#fff] hover:!bg-white hover:!text-ink" href="https://wa.me/923205660509" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-24">
+      <div class="flex justify-between items-end mb-8"><h2 class="font-display text-3xl md:text-4xl font-extrabold">Get in touch</h2><a class="text-brand font-semibold" href="#/contact">Full contact page →</a></div>
+      <div class="grid md:grid-cols-3 gap-4 md:gap-5">
+        ${contactCard("tel:+923205660509","Call us","03205660509")}
+        ${contactCard("https://wa.me/923205660509","WhatsApp","Chat now →",1)}
+        ${contactCard("mailto:ahmaddeveloper506@gmail.com","Email","ahmaddeveloper506@gmail.com")}
+      </div>
+    </div>`,
+  shop: () => {
+    const tabs = ["all","new","sale","best","grouped"].map(t => `<button class="opt text-sm ${filter===t?"on":""}" onclick="filter='${t}';render()">${t==="all"?"All":t==="grouped"?"Sets":TAGS[t][0]}</button>`).join("");
+    let list = PRODUCTS.filter(p => filter === "all" || (filter === "grouped" ? p.type === "grouped" : (p.tags||[]).includes(filter)));
+    if (query) list = list.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
+    if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
+    if (sort === "high") list = [...list].sort((a,b) => b.price - a.price);
+    return head("Shop All", `${PRODUCTS.length} products: simple items, variable options and sets.`) + `
+      <div class="flex flex-wrap gap-2 md:gap-3 justify-between items-center mb-8">
+        <div class="flex flex-wrap gap-2">${tabs}</div>
+        <select class="!w-auto text-sm" onchange="sort=this.value;render()">
+          <option value="default" ${sort==="default"?"selected":""}>Featured</option>
+          <option value="low" ${sort==="low"?"selected":""}>Price: low to high</option>
+          <option value="high" ${sort==="high"?"selected":""}>Price: high to low</option>
+        </select>
+      </div>${grid(list)}`;
+  },
+  cat: name => {
+    const label = name.charAt(0).toUpperCase() + name.slice(1);
+    return head(label, {men:"Jackets, tees, shirts, pants and sneakers.",women:"Dresses, kurtas and more.",accessories:"Bags, wallets, scarves and sets."}[name] || "") + grid(PRODUCTS.filter(p => p.cat === name));
+  },
+  product: id => {
+    const p = P(id);
+    if (!p) return prose("Not found", `This product does not exist. <a class="btn" href="#/shop">Back to shop</a>`);
+    const related = PRODUCTS.filter(x => x.cat === p.cat && x.id != p.id && x.type !== "grouped").slice(0, 4);
+    let buy = "";
+    if (p.type === "simple") {
+      buy = `<div class="flex flex-wrap items-center gap-4 mt-8">${qtyBox(sel.qty, "sel.qty")}<button class="btn" onclick="addItem(${p.id},'','',sel.qty)">Add to cart · ${money(p.price * sel.qty)}</button></div>`;
+    } else if (p.type === "variable") {
+      const s = sel.size || p.sizes[0], c = sel.color || p.colors[0][0];
+      buy = `
+        <div class="mt-7"><div class="font-semibold mb-3">Color: <span class="font-normal text-slate-500">${c}</span></div>
+          <div class="flex gap-3">${p.colors.map(([n,hex]) => `<button title="${n}" class="sw ${n===c?"on":""}" style="background:${hex}" onclick="sel.color='${n}';sel.size='${s}';render()"></button>`).join("")}</div></div>
+        <div class="mt-6"><div class="font-semibold mb-3">Size: <span class="font-normal text-slate-500">${s}</span></div>
+          <div class="flex flex-wrap gap-2">${p.sizes.map(z => `<button class="opt ${z===s?"on":""}" onclick="sel.size='${z}';sel.color='${c}';render()">${z}</button>`).join("")}</div></div>
+        <div class="flex flex-wrap items-center gap-4 mt-8">${qtyBox(sel.qty, "sel.qty")}<button class="btn" onclick="addItem(${p.id},'${s}','${c}',sel.qty)">Add to cart · ${money(p.price * sel.qty)}</button></div>`;
+      if (!sel.size) sel.size = s;
+      if (!sel.color) sel.color = c;
+    } else {
+      const items = p.children.map(cid => P(cid));
+      const saving = items.reduce((a, i) => a + i.price, 0) - p.price;
+      buy = `
+        <div class="mt-7 space-y-3">${items.map(i => `
+          <div class="flex items-center gap-4 bg-white border border-[#ece7dd] rounded-2xl p-3">
+            <div class="tile w-14 h-14 rounded-xl text-2xl shrink-0" style="background:${bg(i)}">${i.emoji}</div>
+            <div class="flex-1 min-w-0"><b class="block truncate">${i.name}</b><span class="text-sm text-slate-500">${money(i.price)}</span></div>
+            <div class="inline-flex items-center border border-[#e2dccf] rounded-full">
+              <button class="px-3 py-1" onclick="gq[${i.id}]=Math.max(0,(gq[${i.id}]||0)-1);render()">−</button><span class="w-7 text-center font-bold">${gq[i.id]||0}</span><button class="px-3 py-1" onclick="gq[${i.id}]=(gq[${i.id}]||0)+1;render()">+</button></div>
+          </div>`).join("")}</div>
+        <p class="text-sm text-brand font-semibold mt-4">${saving > 0 ? `You save ${money(saving)} compared to buying separately.` : ""}</p>
+        <button class="btn mt-4" onclick="addGrouped(${p.id});render()">Add selected to cart</button>`;
+    }
+    return `
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+        <div class="tile rounded-[28px] h-72 md:h-[480px]" style="background:${bg(p)}"><span class="e !text-[7rem] md:!text-[9rem]">${p.emoji}</span>
+          <div class="absolute top-5 left-5 flex flex-wrap gap-2">${tagChips(p)}</div></div>
+        <div>
+          <div class="text-xs uppercase tracking-widest text-slate-400">${p.cat} · ${TYPE_LABEL[p.type]} product</div>
+          <h1 class="font-display text-3xl md:text-5xl font-extrabold mt-2">${p.name}</h1>
+          <div class="mt-4 flex items-baseline gap-3"><b class="text-2xl md:text-3xl text-brand">${money(p.type === "variable" || p.type === "simple" ? p.price : p.price)}</b>${p.old ? `<s class="text-slate-400">${money(p.old)}</s>` : ""}</div>
+          <p class="text-slate-500 mt-5">${p.desc}</p>
+          ${buy}
+          <ul class="mt-8 text-sm text-slate-500 space-y-2"><li>🚚 Free standard shipping over Rs 5,000</li><li>↩️ 7-day returns on unused items</li><li>🏷️ Use WELCOME10 at checkout for 10% off</li></ul>
+        </div>
+      </div>
+      <h2 class="font-display text-2xl md:text-3xl font-extrabold mt-16 mb-6">You may also like</h2>${grid(related)}`;
+  },
+  cart: () => {
+    if (!cart.length) return head("Your Cart") + `<div class="text-center py-20 text-slate-500">Your cart is empty.<br><a class="btn mt-6" href="#/shop">Start shopping</a></div>`;
+    const rows = cart.map((i, idx) => { const p = P(i.id); const v = [i.color, i.size].filter(Boolean).join(" · "); return `
+      <div class="flex gap-3 md:gap-4 items-center py-5 border-b border-[#ece7dd]">
+        <div class="tile w-16 h-16 md:w-20 md:h-20 rounded-2xl shrink-0 text-3xl md:text-4xl" style="background:${bg(p)}">${p.emoji}</div>
+        <div class="flex-1 min-w-0"><b class="block truncate">${p.name}</b>${v ? `<div class="text-sm text-slate-500">${v}</div>` : ""}
+          <div class="text-sm text-brand font-bold mt-1">${money(p.price)}</div></div>
+        <div class="inline-flex items-center border border-[#e2dccf] rounded-full bg-white">
+          <button class="px-3 py-1" onclick="setQty(${idx},${i.qty-1})">−</button><span class="w-8 text-center font-bold">${i.qty}</span><button class="px-3 py-1" onclick="setQty(${idx},${i.qty+1})">+</button></div>
+        <div class="hidden sm:block w-24 text-right font-bold">${money(p.price * i.qty)}</div>
+        <button class="text-red-600 text-sm font-semibold" onclick="setQty(${idx},0)">✕</button>
+      </div>`; }).join("");
+    return head("Your Cart") + `
+      <div class="grid lg:grid-cols-3 gap-8"><div class="lg:col-span-2 bg-white rounded-3xl px-4 md:px-6 border border-[#ece7dd]">${rows}</div>
+        <div>${summary()}<a class="btn w-full mt-5" href="#/checkout">Checkout →</a></div></div>`;
+  },
+  checkout: () => {
+    if (!cart.length) return prose("Checkout", `Your cart is empty. <a class="btn" href="#/shop">Shop now</a>`);
+    const ship = Object.entries(SHIPPING).map(([k,m]) => `
+      <label class="flex items-center justify-between gap-3 border border-[#e2dccf] rounded-2xl p-4 cursor-pointer bg-white ${shipMethod===k?"!border-brand ring-2 ring-brand/20":""}">
+        <span class="flex items-center gap-3"><input type="radio" name="ship" class="!w-auto" ${shipMethod===k?"checked":""} onchange="shipMethod='${k}';store('naqsh-ship','${k}');render()"><b>${m.label}</b></span>
+        <span class="font-bold">${m.freeOver && sub()-discount()>=m.freeOver ? "Free" : money(m.fee)}</span></label>`).join("");
+    return head("Checkout", "Demo checkout. No real payment is taken and no real order is shipped.") + `
+      <div class="grid lg:grid-cols-3 gap-8">
+        <form class="lg:col-span-2 space-y-6" onsubmit="placeOrder(event)">
+          <div class="bg-white rounded-3xl p-6 md:p-7 border border-[#ece7dd] grid md:grid-cols-2 gap-4">
+            <h3 class="md:col-span-2 font-bold text-lg">Delivery details</h3>
+            <label class="f">Full name<input required></label>
+            <label class="f">Phone<input required placeholder="03xx xxxxxxx"></label>
+            <label class="f md:col-span-2">Email<input type="email" placeholder="you@example.com"></label>
+            <label class="f md:col-span-2">Address<textarea rows="3" required></textarea></label>
+            <label class="f">City<input required placeholder="Lahore"></label>
+            <label class="f">Payment<select><option>Cash on Delivery</option><option>Bank Transfer (demo)</option></select></label>
+          </div>
+          <div class="bg-white rounded-3xl p-6 md:p-7 border border-[#ece7dd] space-y-3"><h3 class="font-bold text-lg mb-2">Shipping method</h3>${ship}</div>
+          <button class="btn w-full !py-4 text-lg" type="submit">Place order · ${money(total())}</button>
+        </form>
+        <div>${summary()}</div>
+      </div>`;
+  },
+  success: id => prose("Thank you! 🎉", `<p>Your order <b class="text-ink">${id}</b> has been placed.</p><p>Track it anytime from <a class="text-brand font-semibold" href="#/track">Track Order</a>. This is a practice store, so no real order was created.</p><a class="btn" href="#/shop">Continue shopping</a>`),
+  orders: () => {
+    if (!orders.length) return head("My Orders") + `<div class="text-center py-20 text-slate-500">No orders yet.<br><a class="btn mt-6" href="#/shop">Shop now</a></div>`;
+    return head("My Orders", "Orders placed on this device.") + orders.slice().reverse().map(o => `
+      <div class="bg-white rounded-3xl p-5 md:p-6 border border-[#ece7dd] mb-4 flex flex-wrap justify-between gap-4 items-center">
+        <div><b class="text-lg">${o.id}</b><div class="text-sm text-slate-500">${new Date(o.date).toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"})} · ${o.items} item(s)</div></div>
+        <div class="text-right"><b class="text-brand text-lg">${money(o.total)}</b><div class="text-sm text-slate-500">${status(o).label}</div></div>
+        <a class="btn btn-sm btn-dark" href="#/track/${o.id}">Track</a>
+      </div>`).join("");
+  },
+  track: id => {
+    const o = orders.find(x => x.id === (id || "").toUpperCase());
+    const form = `<form class="bg-white rounded-3xl p-6 border border-[#ece7dd] max-w-xl flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault();location.hash='#/track/'+this.q.value.trim()">
+      <input name="q" required placeholder="Order ID, e.g. NQ-2026-1234" value="${id || ""}"><button class="btn" type="submit">Track</button></form>`;
+    if (!id) return head("Track Your Order", "Enter the order ID you received.") + form;
+    if (!o) return head("Track Your Order") + form + `<p class="mt-6 text-red-600">No order found with that ID on this device.</p>`;
+    const s = status(o);
+    const steps = ["Order placed","Processing","Shipped","Delivered"].map((t, i) => `<div class="step ${i<=s.step?"done":""}"><i></i><b>${t}</b></div>`).join("");
+    return head("Track Your Order", `Order <b>${o.id}</b> · ${money(o.total)}`) + `
+      <div class="grid lg:grid-cols-2 gap-8"><div class="bg-white rounded-3xl p-6 md:p-8 border border-[#ece7dd]">${steps}
+        <p class="text-sm text-slate-500 mt-2">Demo tracking: status moves forward with time.</p></div>
+        <div>${summary(o)}</div></div>`;
+  },
+  wishlist: () => head("Wishlist", "Items you saved for later.") + (wish.length
+    ? grid(PRODUCTS.filter(p => wish.includes(p.id)))
+    : `<div class="text-center py-20 text-slate-500">Nothing saved yet. Tap ♡ on any product.<br><a class="btn mt-6" href="#/shop">Browse products</a></div>`),
+  services: () => head("Our Services", "From online stores to full websites. Here is what I can help you build and manage.") + `
+    <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+      ${[
+        ["🛒","Online Store Setup","WooCommerce and Shopify stores with products, variations, shipping, coupons and checkout."],
+        ["🌐","WordPress Websites","Clean business and portfolio sites with editable pages and responsive layouts."],
+        ["⚡","Elementor Pro Design","Custom sections, landing pages, headers and footers built with Elementor Pro."],
+        ["💻","Custom Frontend","Fast, responsive pages with HTML, CSS, JavaScript and modern frameworks like Tailwind."],
+        ["🔧","Maintenance & Migration","Updates, backups, troubleshooting, speed fixes and moving your site to a new host."],
+        ["📦","Product Setup","Simple, variable and grouped products, tags, prices and inventory organized for your catalog."]
+      ].map(([i,t,d]) => `<div class="bg-white rounded-3xl p-6 md:p-7 border border-[#ece7dd] hover:-translate-y-1 transition"><div class="text-3xl">${i}</div><h3 class="font-bold text-lg mt-3">${t}</h3><p class="text-slate-500 mt-2 text-sm">${d}</p></div>`).join("")}
+    </div>
+    <div class="mt-10 bg-ink text-white rounded-3xl p-7 md:p-10 flex flex-wrap justify-between items-center gap-5">
+      <div><b class="text-xl font-display">Want a store like this?</b><p class="text-slate-400 mt-1 text-sm">Message me on WhatsApp to discuss your project.</p></div>
+      <a class="btn" href="https://wa.me/923205660509" target="_blank" rel="noopener">WhatsApp 03205660509</a>
+    </div>`,
+  about: () => prose("About Naqsh", `
+    <p>Naqsh (نقش) means design and pattern. We create modern clothing and accessories that mix clean cuts with thoughtful details.</p>
+    <p>This store is built by <b class="text-ink">Ahmad Mahmood Kazmi</b>, an aspiring web and e-commerce developer in Lahore, Pakistan. It uses Tailwind CSS, custom JavaScript, simple, variable and grouped products, coupons, shipping rules and order tracking.</p>
+    <div class="flex flex-wrap gap-2 pt-2">${["Tailwind CSS","JavaScript","HTML5","WooCommerce","Shopify","Elementor Pro"].map(t=>`<span class="tag bg-teal-50 text-teal-700 normal-case tracking-normal text-sm">${t}</span>`).join("")}</div>`),
+  contact: () => head("Contact", "Questions about an order or a web project? Reach out.") + `
+    <div class="grid md:grid-cols-2 gap-4 md:gap-5 max-w-3xl">
+      ${contactCard("tel:+923205660509","Mobile","03205660509")}
+      ${contactCard("https://wa.me/923205660509","WhatsApp","Chat now →",1)}
+      ${contactCard("mailto:ahmaddeveloper506@gmail.com","Email","ahmaddeveloper506@gmail.com")}
+      ${contactCard("https://www.linkedin.com/in/syed-ahmad-mahmood-388039448","LinkedIn","View profile →",1)}
+    </div>`,
+  faq: () => head("FAQ") + `<div class="max-w-3xl">
+    <details open><summary>How long does delivery take?</summary><p>Standard takes 3 to 5 working days. Express takes 1 to 2 days.</p></details>
+    <details><summary>What are sets?</summary><p>Sets are grouped products. Pick the quantity of each item and add them together at a combined price.</p></details>
+    <details><summary>How do coupons work?</summary><p>Enter a code at checkout. WELCOME10 gives 10% off. FLAT500 gives Rs 500 off orders over Rs 3,000.</p></details>
+    <details><summary>Is my payment real?</summary><p>No. This is a practice store and no payment is taken.</p></details></div>`,
+  shipping: () => prose("Shipping", `<p><b>Standard:</b> Rs 250, free on orders over Rs 5,000. Delivery in 3 to 5 working days.</p><p><b>Express:</b> Rs 600, delivery in 1 to 2 working days.</p><p>Shipping is calculated after any coupon discount.</p>`),
+  returns: () => prose("Returns & Exchanges", `<p>You can return or exchange items within 7 days of delivery. Items must be unused and in original packaging. Contact us on WhatsApp to start a return.</p>`),
+  privacy: () => prose("Privacy Policy", `<p>This is a practice store. Cart, coupons and orders are saved only in your own browser and are not sent to any server.</p><p>If this were a live store, we would collect only the details needed to deliver your order.</p>`)
+};
+
+const qtyBox = (q, ref) => `<div class="inline-flex items-center border border-[#e2dccf] rounded-full bg-white">
+  <button class="px-4 py-2 text-xl" onclick="${ref}=Math.max(1,${ref}-1);render()">−</button><span class="w-10 text-center font-bold">${q}</span><button class="px-4 py-2 text-xl" onclick="${ref}++;render()">+</button></div>`;
+
+function status(o) {
+  const m = (Date.now() - o.at) / 60000;
+  if (m < 2) return { step: 1, label: "Processing" };
+  if (m < 5) return { step: 2, label: "Shipped" };
+  return { step: 3, label: "Delivered" };
+}
+
+function summary(o) {
+  const items = o ? o.lines : cart.map(i => ({ name: P(i.id).name, qty: i.qty, price: P(i.id).price * i.qty }));
+  const s = o ? o.subtotal : sub(), d = o ? o.discount : discount(), sh = o ? o.shipping : shipping(), t = o ? o.total : total();
+  return `<div class="bg-white rounded-3xl p-6 md:p-7 border border-[#ece7dd] lg:sticky lg:top-28">
+    <h3 class="font-bold text-lg mb-4">Order summary</h3>
+    <div class="space-y-2 text-sm mb-5">${items.map(l => `<div class="flex justify-between gap-3"><span>${l.name} × ${l.qty}</span><span>${money(l.price)}</span></div>`).join("")}</div>
+    <div class="border-t border-[#ece7dd] pt-4 space-y-2 text-slate-500">
+      <div class="flex justify-between"><span>Subtotal</span><span>${money(s)}</span></div>
+      ${d ? `<div class="flex justify-between text-teal-700 font-semibold"><span>Coupon ${o ? o.coupon || "" : coupon}</span><span>− ${money(d)}</span></div>` : ""}
+      <div class="flex justify-between"><span>Shipping</span><span>${sh ? money(sh) : "Free"}</span></div>
+      <div class="flex justify-between text-ink font-extrabold text-lg pt-2"><span>Total</span><span>${money(t)}</span></div>
+    </div>
+    ${o ? "" : `<div class="mt-5 flex gap-2"><input id="cp" placeholder="Coupon code" value="${coupon||""}" class="!py-2.5 uppercase">
+      <button class="btn btn-sm btn-dark" onclick="applyCoupon()">Apply</button></div>
+      <p class="text-xs text-slate-400 mt-2">Try WELCOME10 or FLAT500 (min Rs 3,000).</p>
+      ${coupon ? `<button class="text-xs text-red-600 mt-2" onclick="coupon=null;store('naqsh-coupon',null);render()">Remove coupon</button>` : ""}`}
+  </div>`;
+}
+
+function applyCoupon() {
+  const code = document.getElementById("cp").value.trim().toUpperCase();
+  if (!COUPONS[code]) return toast("Invalid coupon code");
+  if (sub() < COUPONS[code].min) return toast("Order is too small for " + code);
+  coupon = code; store("naqsh-coupon", code); toast("Coupon applied: " + COUPONS[code].label); render();
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+  if (!cart.length) return;
+  const id = "NQ-2026-" + Math.floor(1000 + Math.random() * 9000);
+  const o = { id, at: Date.now(), date: new Date().toISOString(), items: count(), subtotal: sub(), discount: discount(), shipping: shipping(), total: total(), coupon,
+    lines: cart.map(i => ({ name: P(i.id).name, qty: i.qty, price: P(i.id).price * i.qty })) };
+  orders.push(o); store("naqsh-orders", orders);
+  cart = []; coupon = null; saveCart(); store("naqsh-coupon", null);
+  location.hash = "#/success/" + id;
+}
+
+// ===== ROUTER =====
+function render() {
+  const [name, arg] = (location.hash.slice(2) || "home").split("/");
+  const fn = PAGES[name];
+  document.getElementById("app").innerHTML = fn ? fn(arg) : prose("Page not found", `<a class="btn" href="#/home">Go home</a>`);
+  document.querySelectorAll(".navlink").forEach(a => a.classList.toggle("on", a.dataset.r === name));
+  closeMenu();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+window.addEventListener("hashchange", () => { sel = { size: "", color: "", qty: 1 }; gq = {}; render(); });
+document.getElementById("yr").textContent = new Date().getFullYear();
+updateCount(); render();
+</script>
+</body>
+</html>
